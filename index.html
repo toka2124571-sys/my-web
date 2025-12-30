@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Centi-Safe Pro Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #222;
+    }
+
+    /* ===== HERO WITH CENTRIFUGE BACKGROUND ===== */
+    header {
+      background-image: url("centrifuge.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      height: 100vh;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+    }
+
+    header h1,
+    header p,
+    header button {
+      position: relative;
+      z-index: 2;
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+    }
+
+    header button {
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    nav {
+      background: #111;
+      padding: 12px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 60px 10%;
+      background: white;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: #003366;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, select, button {
+      padding: 8px;
+      margin-top: 5px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .formula-card {
+      border: 1px solid #ccc;
+      padding: 20px;
+      margin-bottom: 30px;
+      border-radius: 10px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Centi-Safe Dashboard</h1>
+  <p>Interactive STEM Centrifuge Tool</p>
+  <button id="toggleMode">Switch Dark/Light Mode</button>
+</header>
+
+<nav>
+  <a href="#intro">Intro</a>
+  <a href="#calculator">Calculator</a>
+  <a href="#formulas">Formulas</a>
+  <a href="#images">Prototype</a>
+  <a href="#contact">Team</a>
+  <a href="#conclusion">Conclusion</a>
+</nav>
+
+<section id="intro">
+  <h2>Introduction</h2>
+  <p>This interactive dashboard demonstrates centrifuge formulas and STEM applications.</p>
+</section>
+
+<section id="calculator">
+  <h2>Main Calculator</h2>
+
+  <label>Solution</label>
+  <select id="solution">
+    <option>Whole Milk</option>
+    <option>Blood</option>
+    <option>Polluted Water</option>
+  </select>
+
+  <label>Radius (cm)</label>
+  <input type="number" id="radius">
+
+  <button onclick="calculateMain()">Calculate</button>
+  <div id="mainResults"></div>
+</section>
+
+<section id="formulas">
+  <h2>Formulas</h2>
+
+  <div class="formula-card">
+    <h3>RCF = 1.118 × 10⁻⁵ × r × RPM²</h3>
+    <label>r</label><input id="r1">
+    <label>RPM</label><input id="rpm1">
+    <button onclick="calcRCF()">Calculate</button>
+    <p id="out1"></p>
+  </div>
+</section>
+
+<section id="images">
+  <h2>Prototype Images</h2>
+  <div class="gallery">
+    <img src="image1.jpeg">
+    <img src="image2.jpeg">
+    <img src="image3.jpeg">
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Team</h2>
+  <p><b>Angelina Awad</b></p>
+  <p><b>Nourin Ibrahim</b></p>
+  <p><b>Jana Tarek</b></p>
+  <p><b>Toqa Mohamed</b></p>
+</section>
+
+<section id="conclusion">
+  <h2>Conclusion</h2>
+  <p>This dashboard visualizes centrifuge behavior using STEM equations.</p>
+</section>
+
+<footer>STEM Project © 2025</footer>
+
+<script>
+  function calcRCF() {
+    let r = document.getElementById("r1").value;
+    let rpm = document.getElementById("rpm1").value;
+    let rcf = 1.118e-5 * r * rpm * rpm;
+    document.getElementById("out1").innerText = "RCF = " + rcf.toFixed(2);
+  }
+</script>
+
+</body>
+</html>
